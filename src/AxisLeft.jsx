@@ -10,14 +10,14 @@ export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth, label }) => {
       <path
         d={["M", 0, range[0], "L", 0, range[1]].join(" ")}
         fill="none"
-        stroke="currentColor"
+        stroke="#08060d"
       />
       {yScale.ticks(numberOfTicksTarget).map((value) => (
         <g key={value} transform={`translate(0, ${yScale(value)})`}>
-          <line x2={-TICK_LENGTH} stroke="currentColor" />
+          <line x2={-TICK_LENGTH} stroke="#08060d" />
           <text
             style={{
-              fontSize: "10px",
+              fontSize: "12px",
               textAnchor: "middle",
               dominantBaseline: "middle",
               transform: "translateX(-20px)",
@@ -25,14 +25,15 @@ export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth, label }) => {
           >
             {value}
           </text>
-          <line x2={boundsWidth} stroke="currentColor" strokeOpacity="0.2" />
+          <line x2={boundsWidth} stroke="#08060d" strokeOpacity="0.2" />
         </g>
       ))}
       <text
         x={-height / 2}
-        y={-40}
-        fill="black"
-        fontSize="12px"
+        y={-48}
+        fill="#08060d"
+        fontSize="14px"
+        fontWeight="500"
         textAnchor="middle"
         transform="rotate(-90)"
       >

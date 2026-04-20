@@ -1,11 +1,12 @@
 import { scaleLinear, scaleSqrt, scaleOrdinal, schemeCategory10 } from "d3";
 import { AxisBottom } from "./AxisBottom";
 import { AxisLeft } from "./AxisLeft";
+import Legend from "./Legend";
 
-const width = 900;
+const width = 940;
 const height = 600;
 const MARGIN = {
-  top: 40,
+  top: 8,
   bottom: 64,
   left: 64,
   right: 64,
@@ -43,16 +44,7 @@ export default function BubblePlot({ data }) {
 
   return (
     <svg height={height} width={width}>
-      <rect x={0} y={0} height={height} width={width} fill="grey" />
       <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
-        <rect
-          x={0}
-          y={0}
-          height={boundsHeight}
-          width={boundsWidth}
-          fill="#ebebeb"
-        />
-
         <g transform={`translate(0, ${boundsHeight})`}>
           <AxisBottom
             xScale={xScale}
@@ -69,6 +61,13 @@ export default function BubblePlot({ data }) {
           label="Life expectancy"
         />
         {allBubbles}
+        <Legend
+          boundsHeight={boundsHeight}
+          boundsWidth={boundsWidth}
+          label="Key"
+          colorScale={colorScale}
+          continents={continents}
+        />
       </g>
     </svg>
   );
